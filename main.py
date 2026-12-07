@@ -1,30 +1,39 @@
-"""Soto Ayam Lamongan — one perfect Indonesian dish.
+#!/usr/bin/env python3
+"""Soto Ayam Lamongan: one perfect Indonesian dish.
 
-Writes a single concrete recipe to $MAKEFUN_OUTPUT_DIR/entry.txt.
-Stdlib only, no network, no secrets.
+Writes the recipe to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
+Stdlib only. Facts checked against published Lamongan recipes
+(chefjamielevine.com, dailycookingquest.com, noorscookingkitchen.com,
+andrejthechef.com): koya is ground fried shrimp crackers + fried garlic,
+the signature of Lamongan soto; the broth is a turmeric bumbu soup.
 """
 
 import os
 
-RECIPE = """Soto Ayam Lamongan
+ENTRY = """SOTO AYAM LAMONGAN - serves 4
+The soup that put Lamongan on the map: golden broth, shredded chicken, glass noodles. The trick is koya: fried shrimp crackers ground with fried garlic, spooned on top to melt in and turn a light soup rich and salty.
 
-A golden turmeric chicken soup from East Java: fragrant lemongrass broth, crisp shredded chicken, and koya stirred in until it turns silky. Serves 4.
+1 chicken, 1.2 kg, 2 L water
+Paste: 8 shallots, 5 garlic, 3 candlenuts, 3 cm turmeric, 2 cm ginger, 1 tsp coriander, white pepper
+2 lemongrass, 4 lime leaves, 3 salam, salt
+Koya: 10 fried shrimp crackers, 2 tbsp fried garlic
+Serve with: 100 g glass noodles, bean sprouts, cabbage, 2 eggs, fried shallots, lime, sambal
 
-Simmer 500 g chicken thighs in 1.5 L water with 2 smashed lemongrass stalks, 3 cm galangal, 3 kaffir lime leaves and 2 tsp salt for 25 minutes, until the meat pulls apart easily. Shred.
+Simmer the chicken with the lemongrass and leaves until it shreds easily, about 35 minutes, then shred. Fry the paste in oil 4 minutes until fragrant, stir into the broth, simmer 10 minutes, season.
+Soak the noodles 3 minutes. Bowl: noodles, sprouts, cabbage, chicken, half an egg. Ladle over hot broth, add koya and shallots, squeeze lime. First spoonful: hot, sour, garlicky, the koya giving the broth a body that pulls you back."""
 
-Pound 5 shallots, 3 garlic cloves, 2 cm turmeric, 2 candlenuts and 1 tsp coriander to a paste. Fry in 2 tbsp oil over medium heat for 3 minutes, until fragrant and golden, then stir into the broth with 1 tsp sugar and a pinch of white pepper.
-
-Fry the shredded chicken in 1 tbsp oil over high heat for 2 minutes, until the edges crisp.
-
-Soak 150 g rice vermicelli in hot water for 5 minutes until soft, then drain. Divide vermicelli, a handful of bean sprouts and chicken between bowls. Ladle over the hot broth. Top with spring onion, celery, lime and fried shallots. Serve with sambal and koya — crushed krupuk with fried garlic."""
+MAX_CHARS = 1000
 
 
-def main():
+def main() -> None:
+    text = ENTRY.strip() + "\n"
+    assert 1 <= len(text) <= MAX_CHARS, f"entry is {len(text)} chars, gate is 1-1000"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(RECIPE)
+        f.write(text)
+    print(f"Wrote {len(text)} characters to {path}")
 
 
 if __name__ == "__main__":
